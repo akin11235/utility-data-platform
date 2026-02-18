@@ -1,0 +1,33 @@
+# This is a Databricks asset bundle definition for dab_metergy_project.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: meter-platform
+
+# Define variables that can be overridden per environment
+variables:
+  catalog:
+    default: "meter_catalog"
+
+targets:
+  # ==========================================
+  # DEV TARGET
+  # ==========================================
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-96886e79-c1d8.cloud.databricks.com/
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-96886e79-c1d8.cloud.databricks.com/
+
+resources:
+  jobs:
+    bronze_intervals_job:
+      name: "Bronze Intervals Job"
+      tasks:
+        - task_key: "bronze_intervals"
+          notebook_task:
+            notebook_path: notebooks/bronze_intervals.py

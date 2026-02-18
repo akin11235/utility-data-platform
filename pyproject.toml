@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meter-platform"
+version = "0.1.0"
+description = "Meter ingestion platform"
+authors = [
+    {name = "Dele", email = "dele@example.com"}
+]
+# Add your specific dependencies here:
+dependencies = [
+    "python-dotenv",
+    "pyyaml"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "mypy",          # dev only — not needed to run the pipeline
+    "ruff",          # dev only — not needed to run the pipeline
+]
+
+[project.scripts]
+bronze_intervals_job = "jobs.bronze_intervals_job:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["*"]

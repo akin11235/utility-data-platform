@@ -1,0 +1,9 @@
+Collecting delta-spark
+  Using cached delta_spark-4.0.1-py3-none-any.whl.metadata (1.9 kB)
+Requirement already satisfied: pyspark>=4.0.0 in /home/akin11235/.venvs/meter-platform/lib/python3.12/site-packages (from delta-spark) (4.1.1)
+Requirement already satisfied: importlib-metadata>=1.0.0 in /home/akin11235/.venvs/meter-platform/lib/python3.12/site-packages (from delta-spark) (8.7.1)
+Requirement already satisfied: zipp>=3.20 in /home/akin11235/.venvs/meter-platform/lib/python3.12/site-packages (from importlib-metadata>=1.0.0->delta-spark) (3.23.0)
+Requirement already satisfied: py4j<0.10.9.10,>=0.10.9.7 in /home/akin11235/.venvs/meter-platform/lib/python3.12/site-packages (from pyspark>=4.0.0->delta-spark) (0.10.9.9)
+Using cached delta_spark-4.0.1-py3-none-any.whl (43 kB)
+Installing collected packages: delta-spark
+Successfully installed delta-spark-4.0.1

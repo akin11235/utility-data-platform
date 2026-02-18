@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+.eggs/
+
+# Spark
+derby.log
+metastore_db/
+spark-warehouse/
+
+# Configs with secrets
+configs/prod.yaml
+
+# IDE
+.vscode/
+.idea/
+
+dist/
+*.whl
+
+# Ignore local data files
+data/

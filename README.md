@@ -1,4 +1,5 @@
 📁 Project Structure
+```
 meter-ingestion-local/
 ├── data/
 │   ├── bronze/                    # Your 29 JSON files (simulates ADLS)
@@ -19,8 +20,9 @@ meter-ingestion-local/
 │   ├── dq_logger.py              # DQ classification logic
 │   └── parsers.py                # Parsing helpers
 └── README.md
+```
 
-
+```
 meter-data-platform/
 │
 ├── src/
@@ -89,7 +91,7 @@ meter-data-platform/
 │
 ├── pyproject.toml
 └── README.md
-
+```
 
 Better approach — keep your code on Windows, venv in WSL2's filesystem:
 venv for wsl
