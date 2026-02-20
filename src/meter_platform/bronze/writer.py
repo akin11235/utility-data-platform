@@ -3,9 +3,15 @@ from pyspark.sql import DataFrame, SparkSession
 
 class BronzeWriter:
 
-    def __init__(self, spark: SparkSession, catalog: str):
+    def __init__(self, spark: SparkSession, config: dict):
         self.spark = spark
-        self.catalog = catalog
+
+        env = config.get("env", "dev")
+        catalogs = config.get("catalogs", {})
+        if env not in catalogs:
+            raise KeyError(f"No catalog found for environment '{env}' in config")
+
+        self.catalog = catalogs[env]
 
     def write_table(
             self,
@@ -26,28 +32,28 @@ class BronzeWriter:
             mode (str): Write mode: 'append' or 'overwrite'
         """
 
-        # 1. Create the Schema if it doesn't exist
-        # We use backticks to handle catalog/schema names with hyphens or special characters
-        self.spark.sql(f"CREATE SCHEMA IF NOT EXISTS `{self.catalog}`.{schema_name}")
-    
-        full_table_name = f"`{self.catalog}`.{schema_name}.{table_name}"
-
         partition_cols = partition_cols or []
+
+        # 1. Create the Schema if it doesn't exist
+        # Backtick-quote the catalog to handle names with hyphens or dots
+        self.spark.sql(
+            f"CREATE SCHEMA IF NOT EXISTS `{self.catalog}`.`{schema_name}`"
+        )
+    
+        full_table_name = f"`{self.catalog}`.`{schema_name}`.`{table_name}`"
+
         
         try:
-            # 2. Check for table existence for logging purposes
             table_exists = self.spark.catalog.tableExists(full_table_name)
-            
             if not table_exists:
                 print(f"Creating new table: {full_table_name}")
-            
-            # 3. Perform the Write
+
             (
-                df.write 
-                .format("delta") 
-                .partitionBy(*partition_cols) 
-                .mode(mode) 
-                .option("mergeSchema", "true") 
+                df.write
+                .format("delta")
+                .partitionBy(*partition_cols)
+                .mode(mode)
+                .option("mergeSchema", "true")
                 .saveAsTable(full_table_name)
             )
 
@@ -55,4 +61,4 @@ class BronzeWriter:
 
         except Exception as e:
             print(f"❌ Error writing to {full_table_name}")
-            raise e
+            raise

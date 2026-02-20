@@ -1,28 +1,52 @@
 # configs/bronze.yaml
 
-catalog: "meter_catalog"
-raw_path: "/Volumes/meter-dq-pipeline/raw/sample_meters/date=20250518/payload.json"
+# ==============================
+# Environment Configuration
+# ==============================
+
+env: dev # Change to "prod" in production
+
+catalogs:
+  dev: udp_dev
+  prod: udp_prod
+
+raw_schema: raw
+bronze_schema: bronze
+volume: meter_readings
+
+# Dynamically build the raw path based on env
+# raw_path: "/Volumes/udp_dev/raw/meter_readings"
+
+# ==============================
+# Bronze Delta Tables
+# ==============================
 
 tables:
   intervals:
-    schema_name: "bronze"
-    table_name: "intervals"
-    partition_cols: ["utc_date"]
+    schema_name: bronze
+    table_name: intervals
+    partition_cols: [utc_date]
 
   registers:
-    schema_name: "bronze"
-    table_name: "registers"
-    partition_cols: ["utc_date"]
+    schema_name: bronze
+    table_name: registers
+    partition_cols: [utc_date]
 
   intervals_failed:
-    schema_name: "bronze"
-    table_name: "intervals_failed"
-    partition_cols: ["utc_date"]
+    schema_name: bronze
+    table_name: intervals_failed
+    partition_cols: [utc_date]
 
   registers_failed:
-    schema_name: "bronze"
-    table_name: "registers_failed"
-    partition_cols: ["utc_date"]
+    schema_name: bronze
+    table_name: registers_failed
+    partition_cols: [utc_date]
+
+# ==============================
+# Data Quality
+# ==============================
 
 dq:
+  # Unit of measure whitelist applied to both interval and register rules.
+  # Any row with a uom not in this list is quarantined to the *_failed table.
   valid_uoms: ["kWh", "MJ", "MWh"]

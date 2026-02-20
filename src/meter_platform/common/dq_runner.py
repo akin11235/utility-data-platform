@@ -4,11 +4,21 @@ from meter_platform.common.models import DQRule
 
 def run_dq(df: DataFrame, rules: list[DQRule]) -> tuple[DataFrame, DataFrame]:
     """
-    Evaluates DQ rules against a DataFrame.
+    Applies a list of DQRules to a DataFrame and splits it into passing and failing rows.
+
+    A row passes if and only if it satisfies all rules. A row failing any single
+    rule is routed to the failed DataFrame.
+
+    Args:
+        df:    Input DataFrame to validate.
+        rules: List of DQRule objects defining the validation conditions.
 
     Returns:
-        enriched_df  — original data + dq_failed_rules + dq_passed
-        failed_df    — rows where dq_passed is False
+        Tuple of (passed_df, failed_df). Neither DataFrame is written here —
+        callers are responsible for persisting both.
+
+    Example:
+        passed, failed = run_dq(intervals_df, interval_rules(config))
     """
     # Step 1 — evaluate all rules in one pass
     rule_cols = [

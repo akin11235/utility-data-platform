@@ -1,26 +1,4 @@
 📁 Project Structure
-```
-meter-ingestion-local/
-├── data/
-│   ├── bronze/                    # Your 29 JSON files (simulates ADLS)
-│   │   └── meter_head_001/
-│   │       ├── B-2224220025_20250601.json
-│   │       ├── B-2224220025_20250602.json
-│   │       ├── ...
-│   │       └── B-2224220025_20250630.json  # Missing 20250607
-│   ├── silver/                    # Delta tables (processed data)
-│   └── gold/                      # Delta tables (aggregates)
-├── notebooks/
-│   ├── 01_bronze_to_silver.py    # Parsing & DQ logic
-│   ├── 02_silver_to_gold.py      # Aggregation
-│   └── 03_dq_analysis.py         # Data quality dashboard
-├── config/
-│   └── schema.py                  # JSON schema definitions
-├── utils/
-│   ├── dq_logger.py              # DQ classification logic
-│   └── parsers.py                # Parsing helpers
-└── README.md
-```
 
 ```
 meter-data-platform/
@@ -95,16 +73,21 @@ meter-data-platform/
 
 Better approach — keep your code on Windows, venv in WSL2's filesystem:
 venv for wsl
+
 # Navigate to your project on Windows filesystem
+
 cd /mnt/c/dev/data-engineering/meter-ingestion-local
 
 # Create the venv in WSL2's native filesystem instead
+
 python3 -m venv ~/.venvs/meter-platform
 
 # Activate it
+
 source ~/.venvs/meter-platform/bin/activate
 
 # Install from your project (pyproject.toml is still on Windows filesystem, that's fine)
+
 pip install -e ".[dev]"
 
 Then to activate it in future sessions:
